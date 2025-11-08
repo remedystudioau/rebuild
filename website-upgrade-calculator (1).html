@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Upgrade Calculator - Remedy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #FFFFFF;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #2D2B3E 0%, #4A3B5C 50%, #5D4572 100%);
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+        
+        .header p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8B7BA8;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .help-text {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.25rem;
+        }
+        
+        .timeline-section {
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-section > h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #FFFFFF;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option-card.recommended {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+        
+        .option-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .option-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+        
+        .option-card .tagline {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .timeline-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timeline-block:last-child {
+            border-bottom: none;
+        }
+        
+        .year-header {
+            background: linear-gradient(135deg, #8B7BA8, #6B5B88);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .cost-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #B8A4D4;
+            margin-bottom: 1rem;
+        }
+        
+        .cost-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .features li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.938rem;
+            color: #FFFFFF;
+        }
+        
+        .features.included li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        .features.missing li:before {
+            content: "⚠";
+            position: absolute;
+            left: 0;
+            color: #D8A4D4;
+        }
+        
+        .year-note {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.938rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .total-section {
+            background: linear-gradient(135deg, #1E1C2E, #2D2B3E);
+            color: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .total-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #FFFFFF;
+        }
+        
+        .totals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .total-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .total-card.winner {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.2));
+            border: 2px solid #22c55e;
+        }
+        
+        .total-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+        
+        .total-card.winner .total-amount {
+            color: #22c55e;
+        }
+        
+        .savings-badge {
+            background: #22c55e;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .summary {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .summary p {
+            font-size: 1.125rem;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #8B7BA8, #6B5B88);
+            color: white;
+            border: none;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 123, 168, 0.4);
+            margin: 1.5rem 0;
+        }
+        
+        .cta-button:hover {
+            background: linear-gradient(135deg, #6B5B88, #5B4B78);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 123, 168, 0.5);
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(29, 27, 46, 0.9);
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, #2D2B3E, #3D3B4E);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #FFFFFF;
+            opacity: 0.7;
+            transition: all 0.2s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .modal-close:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        
+        .modal p {
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+        
+        .pdf-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .pdf-preview h4 {
+            font-size: 0.875rem;
+            color: #B8A4D4;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .pdf-preview ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.875rem;
+            color: #FFFFFF;
+        }
+        
+        .pdf-preview li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .pdf-preview li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .email-form {
+            margin-top: 1.5rem;
+        }
+        
+        .email-form input[type="email"] {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .email-form input[type="email"]:focus {
+            outline: none;
+            border-color: #8B7BA8;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .email-form input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .email-form button {
+            width: 100%;
+            background: linear-gradient(135deg, #8B7BA8, #6B5B88);
+            color: white;
+            border: none;
+            padding: 1.25rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .email-form button:hover {
+            background: linear-gradient(135deg, #6B5B88, #5B4B78);
+            transform: translateY(-2px);
+        }
+        
+        .email-form button:disabled {
+            background: rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .privacy-note {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 1rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid,
+            .totals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .cost-display {
+                font-size: 1.75rem;
+            }
+            
+            .total-amount {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Website Upgrade Calculator</h1>
+            <p>Your CMS needs an update. But should you just patch the security holes, or rebuild properly? Enter your numbers to see the real 7-year cost of each option.</p>
+        </div>
+        
+        <div class="input-section">
+            <h2>Your Current Situation</h2>
+            
+            <div class="input-group">
+                <label for="securityCost">Security Update Cost</label>
+                <input type="number" id="securityCost" value="5500" step="100">
+                <div class="help-text">Cost to update CMS and move to VPS (keeps everything the same)</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="rebuildCost">Complete Rebuild Cost</label>
+                <input type="number" id="rebuildCost" value="39789" step="100">
+                <div class="help-text">Cost for new design + CMS update + VPS migration</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="yearsUntilRebuild">Years Until Rebuild Needed (if you choose security-only)</label>
+                <input type="number" id="yearsUntilRebuild" value="7" min="3" max="10" step="1">
+                <div class="help-text">How long until you'll need a full rebuild anyway?</div>
+            </div>
+            
+            <div class="input-group">
+                <label for="inflationRate">Annual Inflation Rate (%)</label>
+                <input type="number" id="inflationRate" value="4" min="0" max="10" step="0.5">
+                <div class="help-text">General inflation only (doesn't include scope creep or technology cost increases)</div>
+            </div>
+        </div>
+        
+        <div class="timeline-section">
+            <h2>7-Year Cost Timeline</h2>
+            
+            <div class="comparison-grid">
+                <!-- Option 1: Security Only -->
+                <div class="option-card">
+                    <h3>Option 1: Security Only</h3>
+                    <p class="tagline">"Service the old bus so it passes rego"</p>
+                    
+                    <!-- Year 1 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Year 1</div>
+                        <div class="cost-display" id="option1Year1">$5,500</div>
+                        <div class="cost-label">Upfront Cost</div>
+                        
+                        <ul class="features included">
+                            <li>Updates CMS to latest secure version</li>
+                            <li>Moves to secure VPS hosting</li>
+                            <li>Keeps website looking the same</li>
+                            <li>Secure until 2031</li>
+                        </ul>
+                        
+                        <ul class="features missing">
+                            <li>Fixes no structural issues</li>
+                            <li>Ongoing operational problems remain</li>
+                            <li>Will need full rebuild in <span id="yearsText1">7</span> years</li>
+                            <li>End up paying twice for the same work</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Years 2-6 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Years 2-6</div>
+                        <div class="year-note">No major costs other than hosting and site updates</div>
+                    </div>
+                    
+                    <!-- Year 7 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Year 7</div>
+                        <div class="cost-display" id="option1Year7">$52,360</div>
+                        <div class="cost-label">Rebuild needed (<span id="option1Year7Base">$39,789</span> + <span id="option1Year7Inflation">$12,571</span> inflation)</div>
+                    </div>
+                </div>
+                
+                <!-- Option 2: Complete Rebuild -->
+                <div class="option-card recommended">
+                    <div class="option-badge">Best Value</div>
+                    <h3>Option 2: Complete Rebuild</h3>
+                    <p class="tagline">"New model with modern safety features"</p>
+                    
+                    <!-- Year 1 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Year 1</div>
+                        <div class="cost-display" id="option2Year1">$39,789</div>
+                        <div class="cost-label">Upfront Cost</div>
+                        
+                        <ul class="features included">
+                            <li>Brand-new design and structure</li>
+                            <li>Latest CMS + secure VPS</li>
+                            <li>Fixes usability and structural issues</li>
+                            <li>Improved mobile experience</li>
+                            <li>Reduces admin burden</li>
+                            <li>Lasts 7+ years</li>
+                            <li>No rebuild needed for years</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Years 2-7 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Years 2-7</div>
+                        <div class="year-note">No major costs other than hosting and site updates</div>
+                    </div>
+                    
+                    <!-- Year 7 -->
+                    <div class="timeline-block">
+                        <div class="year-header">Year 7 Cost</div>
+                        <div class="cost-display" id="option2Year7">$39,789</div>
+                        <div class="cost-label">Still the same total investment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="total-section">
+            <h2>The Bottom Line</h2>
+            <div class="totals-grid">
+                <div class="total-card">
+                    <div class="total-label">Option 1: Total 7-Year Cost</div>
+                    <div class="total-amount" id="option1Total">$57,860</div>
+                    <div style="opacity: 0.8; font-size: 0.938rem;">Security update now + rebuild later</div>
+                </div>
+                
+                <div class="total-card winner">
+                    <div class="total-label">Option 2: Total 7-Year Cost</div>
+                    <div class="total-amount" id="option2Total">$39,789</div>
+                    <div style="opacity: 0.8; font-size: 0.938rem;">One proper rebuild, done right</div>
+                    <div class="savings-badge">
+                        Saves <span id="savingsAmount">$18,071</span> over 7 years
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary">
+                <p>Option 2 actually costs less over 7 years — and you get a better website that solves your operational problems now, instead of paying twice for work that gets thrown away.</p>
+                <p style="margin-top: 1rem;">The question isn't whether you can afford to rebuild. It's whether you can afford not to.</p>
+                
+                <button class="cta-button" onclick="showEmailModal()">
+                    Download Your Cost Analysis (PDF)
+                </button>
+                <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin-top: 0.5rem;">A clear breakdown to take to your boss, board, or IT team.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Email Modal -->
+    <div class="modal-overlay" id="emailModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeEmailModal()">&times;</button>
+            <h3>Get Your Detailed Cost Analysis</h3>
+            <p>Download your personalised report with full financial breakdown and recommendations:</p>
+            
+            <div class="pdf-preview">
+                <h4>What's in your report:</h4>
+                <ul>
+                    <li>Executive summary with your cost breakdown</li>
+                    <li>Current state analysis showing both upgrade paths</li>
+                    <li>7-year financial projection comparing security-only vs. complete rebuild</li>
+                    <li>Annual cost comparison charts for each year</li>
+                    <li>ROI analysis including net savings and payback insights</li>
+                    <li>Key insights and recommendations for your organisation</li>
+                    <li>Professional formatting ready for board/team presentations</li>
+                </ul>
+            </div>
+            
+            <form class="email-form" onsubmit="handleEmailSubmit(event)">
+                <input type="email" 
+                       id="userEmail" 
+                       placeholder="your@email.com" 
+                       required
+                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                <button type="submit" id="downloadBtn">
+                    Download My Cost Analysis Report
+                </button>
+                <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin-top: 0.5rem; text-align: center;">
+                    <em>Your report will open in a new tab where you can save or print it as PDF</em>
+                </p>
+            </form>
+            
+            <p class="privacy-note">
+                We'll capture your email for follow-up and open your report immediately. No spam, ever.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Mailchimp Hidden Form -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    <form 
+        id="mailchimp-form" 
+        action="https://lab385.us21.list-manage.com/subscribe/post?u=d98bd204ed786093377282f36&amp;id=696dd6a7eb&amp;f_id=0074bce6f0" 
+        method="post" 
+        target="hidden_iframe"
+        style="display: none;">
+        <input type="email" name="EMAIL" id="mc-email">
+        <input type="text" name="FNAME" id="mc-fname">
+        <input type="text" name="MERGE3" id="mc-annual-cost">
+        <input type="text" name="MERGE4" id="mc-savings">
+        <input type="text" name="MERGE5" id="mc-years">
+        <!-- Bot prevention -->
+        <div style="position: absolute; left: -5000px;" aria-hidden="true">
+            <input type="text" name="b_d98bd204ed786093377282f36_696dd6a7eb" tabindex="-1" value="">
+        </div>
+    </form>
+    
+    <script>
+        // Store calculated values globally for PDF generation
+        let calculatedValues = {
+            securityCost: 5500,
+            rebuildCost: 39789,
+            yearsUntilRebuild: 7,
+            inflationRate: 4,
+            futureRebuildCost: 0,
+            inflationAmount: 0,
+            option1Total: 0,
+            option2Total: 0,
+            savings: 0
+        };
+        
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-AU', {
+                style: 'currency',
+                currency: 'AUD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        function calculateCosts() {
+            const securityCost = parseFloat(document.getElementById('securityCost').value) || 0;
+            const rebuildCost = parseFloat(document.getElementById('rebuildCost').value) || 0;
+            const yearsUntilRebuild = parseFloat(document.getElementById('yearsUntilRebuild').value) || 7;
+            const inflationRate = parseFloat(document.getElementById('inflationRate').value) / 100 || 0.04;
+            
+            // Calculate future rebuild cost with inflation
+            const futureRebuildCost = rebuildCost * Math.pow(1 + inflationRate, yearsUntilRebuild);
+            const inflationAmount = futureRebuildCost - rebuildCost;
+            
+            // Option 1: Security now + rebuild later
+            const option1Total = securityCost + futureRebuildCost;
+            
+            // Option 2: Just the rebuild
+            const option2Total = rebuildCost;
+            
+            // Savings
+            const savings = option1Total - option2Total;
+            
+            // Store values for PDF
+            calculatedValues = {
+                securityCost,
+                rebuildCost,
+                yearsUntilRebuild,
+                inflationRate: inflationRate * 100,
+                futureRebuildCost,
+                inflationAmount,
+                option1Total,
+                option2Total,
+                savings
+            };
+            
+            // Update display
+            document.getElementById('option1Year1').textContent = formatCurrency(securityCost);
+            document.getElementById('option1Year7').textContent = formatCurrency(futureRebuildCost);
+            document.getElementById('option1Year7Base').textContent = formatCurrency(rebuildCost);
+            document.getElementById('option1Year7Inflation').textContent = formatCurrency(inflationAmount);
+            
+            document.getElementById('option2Year1').textContent = formatCurrency(rebuildCost);
+            document.getElementById('option2Year7').textContent = formatCurrency(rebuildCost);
+            
+            document.getElementById('option1Total').textContent = formatCurrency(option1Total);
+            document.getElementById('option2Total').textContent = formatCurrency(option2Total);
+            document.getElementById('savingsAmount').textContent = formatCurrency(savings);
+            
+            document.getElementById('yearsText1').textContent = yearsUntilRebuild;
+        }
+        
+        function showEmailModal() {
+            document.getElementById('emailModal').classList.add('active');
+        }
+        
+        function closeEmailModal() {
+            document.getElementById('emailModal').classList.remove('active');
+        }
+        
+        function handleEmailSubmit(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('userEmail').value;
+            const btn = document.getElementById('downloadBtn');
+            
+            // Disable button and show processing
+            btn.disabled = true;
+            btn.textContent = 'Generating your report...';
+            
+            // Fill the hidden Mailchimp form
+            document.getElementById('mc-email').value = email;
+            document.getElementById('mc-fname').value = email.split('@')[0];
+            document.getElementById('mc-annual-cost').value = formatCurrency(calculatedValues.option1Total / calculatedValues.yearsUntilRebuild);
+            document.getElementById('mc-savings').value = formatCurrency(calculatedValues.savings);
+            document.getElementById('mc-years').value = calculatedValues.yearsUntilRebuild + ' years';
+            
+            // Submit to Mailchimp
+            document.getElementById('mailchimp-form').submit();
+            
+            // Generate and download the report
+            setTimeout(() => {
+                generateAndDownloadReport(email);
+                
+                // Show success
+                btn.textContent = '✓ Downloading report...';
+                btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                
+                // Close modal after delay
+                setTimeout(() => {
+                    closeEmailModal();
+                    // Reset form
+                    document.getElementById('userEmail').value = '';
+                    btn.disabled = false;
+                    btn.textContent = 'Download My Cost Analysis Report';
+                    btn.style.background = '';
+                }, 2000);
+            }, 1500);
+        }
+        
+        function generateAndDownloadReport(email) {
+            const reportHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Website Upgrade Cost Analysis - ${new Date().toLocaleDateString('en-AU')}</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1D2120;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+            h1 { font-size: 1.8rem !important; }
+            h2 { font-size: 1.4rem !important; }
+            h3 { font-size: 1.1rem !important; }
+            p, li { font-size: 0.9rem !important; }
+        }
+        h1, h2, h3 { color: #1D2120; }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.75rem; margin-top: 2rem; color: #8B7BA8; }
+        h3 { font-size: 1.25rem; margin-top: 1.5rem; }
+        .header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid #F4F4F3; }
+        .summary-box { background: #F4F4F3; padding: 2rem; border-radius: 8px; margin: 2rem 0; }
+        .metric { margin: 1rem 0; padding: 1rem; background: white; border-left: 4px solid #8B7BA8; }
+        .metric-label { font-weight: 600; color: #666; font-size: 0.875rem; }
+        .metric-value { font-size: 1.5rem; font-weight: 700; color: #1D2120; }
+        .savings { border-left-color: #22c55e; }
+        .savings .metric-value { color: #22c55e; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #F4F4F3; }
+        th { background: #F4F4F3; font-weight: 600; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+        .option-box { background: #F9F9F9; padding: 1.5rem; border-radius: 8px; border: 2px solid #E5E5E5; }
+        .option-box.winner { border-color: #22c55e; background: #F0FDF4; }
+        .footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #F4F4F3; text-align: center; color: #666; }
+        .no-print { margin: 2rem 0; text-align: center; }
+        .print-btn { background: #8B7BA8; color: white; border: none; padding: 1rem 2rem; border-radius: 8px; font-size: 1.1rem; cursor: pointer; }
+        .print-btn:hover { background: #6B5B88; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Website Upgrade Cost Analysis</h1>
+        <p>Prepared for: ${email}</p>
+        <p>Date: ${new Date().toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+
+    <div class="summary-box">
+        <h2>Executive Summary</h2>
+        <p><strong>You're at a crossroads:</strong> Your CMS needs an update. You can patch it for ${formatCurrency(calculatedValues.securityCost)} or rebuild properly for ${formatCurrency(calculatedValues.rebuildCost)}.</p>
+        <p>Over the next ${calculatedValues.yearsUntilRebuild} years, the security-only approach will cost you ${formatCurrency(calculatedValues.option1Total)} total, while a complete rebuild costs ${formatCurrency(calculatedValues.option2Total)}.</p>
+        <p><strong>Bottom line: Rebuilding properly saves you ${formatCurrency(calculatedValues.savings)} over ${calculatedValues.yearsUntilRebuild} years.</strong></p>
+    </div>
+
+    <h2>The Two Options</h2>
+    
+    <div class="comparison">
+        <div class="option-box">
+            <h3>Option 1: Security Only</h3>
+            <p><strong>Year 1:</strong> ${formatCurrency(calculatedValues.securityCost)}</p>
+            <ul>
+                <li>Updates CMS to latest version</li>
+                <li>Moves to secure VPS</li>
+                <li>Keeps everything the same</li>
+            </ul>
+            <p><strong>Year ${calculatedValues.yearsUntilRebuild}:</strong> ${formatCurrency(calculatedValues.futureRebuildCost)}</p>
+            <p style="font-size: 0.875rem; color: #666;">(${formatCurrency(calculatedValues.rebuildCost)} rebuild + ${formatCurrency(calculatedValues.inflationAmount)} inflation)</p>
+            <p style="margin-top: 1rem;"><strong>Total ${calculatedValues.yearsUntilRebuild}-Year Cost: ${formatCurrency(calculatedValues.option1Total)}</strong></p>
+        </div>
+        
+        <div class="option-box winner">
+            <h3>Option 2: Complete Rebuild ✓</h3>
+            <p><strong>Year 1:</strong> ${formatCurrency(calculatedValues.rebuildCost)}</p>
+            <ul>
+                <li>Brand-new design and structure</li>
+                <li>Latest CMS + secure VPS</li>
+                <li>Fixes structural issues</li>
+                <li>Improved user experience</li>
+                <li>Lasts ${calculatedValues.yearsUntilRebuild}+ years</li>
+            </ul>
+            <p><strong>Years 2-${calculatedValues.yearsUntilRebuild}:</strong> No major rebuild costs</p>
+            <p style="margin-top: 1rem;"><strong>Total ${calculatedValues.yearsUntilRebuild}-Year Cost: ${formatCurrency(calculatedValues.option2Total)}</strong></p>
+            <p style="color: #22c55e; font-weight: 600; margin-top: 0.5rem;">Saves ${formatCurrency(calculatedValues.savings)}</p>
+        </div>
+    </div>
+
+    <h2>Year-by-Year Breakdown</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Option 1: Security Only</th>
+                <th>Option 2: Complete Rebuild</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Year 1</td>
+                <td>${formatCurrency(calculatedValues.securityCost)}</td>
+                <td>${formatCurrency(calculatedValues.rebuildCost)}</td>
+            </tr>
+            <tr>
+                <td>Years 2-6</td>
+                <td>Ongoing hosting/maintenance</td>
+                <td>Ongoing hosting/maintenance</td>
+            </tr>
+            <tr>
+                <td>Year ${calculatedValues.yearsUntilRebuild}</td>
+                <td>${formatCurrency(calculatedValues.futureRebuildCost)} (rebuild needed)</td>
+                <td>Still running strong</td>
+            </tr>
+            <tr style="font-weight: 600; background: #F9F9F9;">
+                <td>Total</td>
+                <td>${formatCurrency(calculatedValues.option1Total)}</td>
+                <td style="color: #22c55e;">${formatCurrency(calculatedValues.option2Total)}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Key Insights</h2>
+    
+    <div class="metric savings">
+        <div class="metric-label">Total Savings with Option 2</div>
+        <div class="metric-value">${formatCurrency(calculatedValues.savings)}</div>
+        <p>By rebuilding properly now, you avoid paying for the same work twice</p>
+    </div>
+    
+    <div class="metric">
+        <div class="metric-label">Cost Per Year (Option 1)</div>
+        <div class="metric-value">${formatCurrency(calculatedValues.option1Total / calculatedValues.yearsUntilRebuild)}</div>
+        <p>Average annual cost when you factor in the inevitable rebuild</p>
+    </div>
+    
+    <div class="metric">
+        <div class="metric-label">Cost Per Year (Option 2)</div>
+        <div class="metric-value">${formatCurrency(calculatedValues.option2Total / calculatedValues.yearsUntilRebuild)}</div>
+        <p>Average annual cost with no rebuild needed</p>
+    </div>
+
+    <h2>Conclusion</h2>
+    
+    <div class="summary-box">
+        <p><strong>Option 2 isn't just better — it's actually cheaper.</strong></p>
+        <p>You save ${formatCurrency(calculatedValues.savings)} over ${calculatedValues.yearsUntilRebuild} years by doing it right the first time, and you get a website that:</p>
+        <ul>
+            <li>Fixes structural and usability problems now</li>
+            <li>Reduces admin burden</li>
+            <li>Improves user experience</li>
+            <li>Lasts ${calculatedValues.yearsUntilRebuild}+ years without a major rebuild</li>
+        </ul>
+        <p><strong>The question isn't whether you can afford to rebuild. It's whether you can afford not to.</strong></p>
+    </div>
+
+    <div class="footer">
+        <p><strong>Remedy</strong> | hello@lab385.com.au | (08) 6385 2670 | lab385.com.au</p>
+        <p style="font-size: 0.875rem; margin-top: 1rem; opacity: 0.7;">These estimates are based on the information you provided and industry benchmarks. Actual costs and savings may vary based on your specific situation.</p>
+    </div>
+
+    <div class="no-print">
+        <button onclick="window.print()" class="print-btn">Print or Save as PDF</button>
+    </div>
+</body>
+</html>
+            `;
+            
+            // Open report in new window
+            const reportWindow = window.open('', '_blank');
+            reportWindow.document.write(reportHTML);
+            reportWindow.document.close();
+            
+            // Auto-trigger print dialog after a short delay
+            setTimeout(() => {
+                reportWindow.print();
+            }, 500);
+        }
+        
+        // Add event listeners
+        document.getElementById('securityCost').addEventListener('input', calculateCosts);
+        document.getElementById('rebuildCost').addEventListener('input', calculateCosts);
+        document.getElementById('yearsUntilRebuild').addEventListener('input', calculateCosts);
+        document.getElementById('inflationRate').addEventListener('input', calculateCosts);
+        
+        // Close modal when clicking outside
+        document.getElementById('emailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEmailModal();
+            }
+        });
+        
+        // Initial calculation
+        calculateCosts();
+    </script>
+</body>
+</html>
